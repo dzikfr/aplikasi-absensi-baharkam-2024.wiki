@@ -62,9 +62,9 @@ Technical Stack
   - Users: Menyimpan data user (admin dan manager).
     - Fields: `username`, `password` (hashed), `role` (admin atau manager).
   - Employees: Menyimpan data pegawai.
-    - Fields: `name`, `position`, `contact`, `address`, `attendance` (array of dates and status).
+    - Fields: `nip`, `name`, `pangkat`, `jabatan`, `satuan`.
   - Attendance: Menyimpan data kehadiran pegawai.
-    - Fields: `employeeId`, `date`, `status` (Hadir, Sakit, Cuti, etc).
+    - Fields: `ref:employee`, `status` (Hadir, Sakit, Cuti, etc), `date`.
   
 
 ***
@@ -77,6 +77,7 @@ API ENDPOINTS
 
 4.2 Employee Management (Admin Role)
 - `GET /api/employees`: Mendapatkan daftar pegawai.
+- `GET /api/emplooyee/:id`: Mendapatkan data pegawai.
 - `POST /api/employees`: Menambahkan pegawai baru.
 - `PUT /api/employees/:id`: Mengedit data pegawai.
 - `DELETE /api/employees/:id`: Menghapus pegawai.
@@ -87,8 +88,10 @@ API ENDPOINTS
 - `PUT /api/attendance/:id`: Mengedit status kehadiran pegawai.
 
 4.4 Admin Management (Manager Role)
-- `POST /api/admins`: Menambahkan admin.
-- `GET /api/admins`: Mendapatkan daftar admin.
+- `POST /api/user`: Menambahkan admin.
+- `GET /api/user`: Mendapatkan daftar admin.
+- `GET /api/user/:id`: Mendapatkan data admin.
+- `PUT /api/user/:id`: Mengubah admin.
 - `DELETE /api/admins/:id`: Menghapus admin.
 
 4.5 Reports (Manager Role)
