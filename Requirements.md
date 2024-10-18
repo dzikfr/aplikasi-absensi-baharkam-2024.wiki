@@ -3,12 +3,11 @@ Funtional Requirements and non-functional requirements:
 1.1 Role: Admin
 - CRUD Data Pegawai:
   - Admin dapat menambahkan, mengedit, dan menghapus data pegawai.
-  - Data pegawai terdiri dari: nama, jabatan, nomor kontak, alamat, dan informasi lainnya.
+  - Data pegawai terdiri dari: nip, nama, pangkat, jabatan, satuan.
 - Absensi Pegawai:
-  - Admin dapat mengelola absensi harian dengan menceklis kehadiran (Hadir, Tidak Hadir, Sakit, Cuti, dll.).
-  - Setiap pegawai memiliki status kehadiran yang diinput harian.
-- Lihat Rekap Kehadiran:
-  - Admin dapat melihat laporan rekap kehadiran pegawai per hari, minggu, dan bulan.
+  - Sistem akan otomatis memilihkan tanggal saat melakukan pengelolaan data.
+  - Admin dapat mengelola absensi harian dengan menceklis kehadiran (Hadir, Tidak Hadir, Sakit, Cuti).
+  - Untuk cuti, admin akan disediakan menu file input gambar untuk mengupload berkas(jika ada) sebagai keterangan cuti
   
 1.2 Role: Manager/Master
 - Manajemen Admin:
@@ -23,7 +22,7 @@ Funtional Requirements and non-functional requirements:
 2. Non-Functional Requirements
 - Autentikasi dan Otorisasi:
   - Setiap user (Admin/Manager) harus login untuk mengakses fitur sesuai dengan hak aksesnya.
-  - Pengguna Admin hanya dapat mengelola pegawai dan kehadirannya, sedangkan Manager memiliki akses penuh.
+  - Pengguna Admin hanya dapat mengelola pegawai dan kehadirannya, sedangkan Manager memiliki akses penuh termasuk mengelola admin.
 - Responsif:
   - Aplikasi harus berjalan di berbagai ukuran layar.
 - Keamanan:
@@ -40,9 +39,8 @@ Technical Stack
 3. Technical Stack
 3.1 Frontend(React.js)
 - Framework: React.js
-- UI Library: Material-UI atau Bootstrap untuk komponen UI.
-- State Management: Redux atau Context API untuk manajemen state (opsional).
-- Forms & Validasi: React Hook Form dengan validasi menggunakan Yup atau Validator.js.
+- UI Library: Menggunakan Tailwind css dengan menggunakan library Daisyui untuk mempercepat membuat layout.
+- Forms & Validasi: React Hook Form dengan validasi menggunakan Validator.js.
 - Libraries:
   - Axios untuk komunikasi dengan backend (API).
   - React Router untuk navigasi antara halaman.
@@ -53,7 +51,7 @@ Technical Stack
 - Autentikasi: JSON Web Token (JWT) untuk autentikasi dan otorisasi.
 - Libraries:
   - Bcrypt untuk hashing password.
-  - Multer untuk upload file jika diperlukan (misal foto profil pegawai).
+  - Multer untuk upload file jika diperlukan (misal foto perizinan).
   - PDFKit atau jsPDF untuk pembuatan laporan PDF.
   - ExcelJS untuk pembuatan laporan Excel.
 
@@ -64,7 +62,7 @@ Technical Stack
   - Employees: Menyimpan data pegawai.
     - Fields: `nip`, `name`, `pangkat`, `jabatan`, `satuan`.
   - Attendance: Menyimpan data kehadiran pegawai.
-    - Fields: `ref:employee`, `status` (Hadir, Sakit, Cuti, etc), `date`.
+    - Fields: `ref:employee`, `status` (Hadir, Sakit, Cuti, etc), `date`, `updateAt`.
   
 
 ***
@@ -99,18 +97,26 @@ API ENDPOINTS
 - `GET /api/reports/admin-activity`: Melihat rekap aktivitas admin.
 
 
+
 ***
 
 UI
 5. User Interface Pages
-5.1 Login Page:
+5.1 Landing Page : 
+  - Halaman awal ketika masuk ke halaman website
+  - Menyediakan informasi singkat tentang web
+
+5.2 Login Page:
   - Form login untuk admin/manager.
 
-5.2 Dashboard Admin:
+5.3 Dashboard Admin:
   - Tampilan untuk mengelola pegawai dan absensi.
   - Halaman untuk input absensi harian.
 
-5.3 Dashboard Manager:
+5.4 Dashboard Manager:
   - Halaman untuk melihat laporan absensi.
   - Halaman untuk menambahkan/mengelola admin.
   - Fitur cetak laporan.
+
+5.5 Error Page:
+  - Halaman yang akan dipanggil ketika saat server tidak dapat merespon atau ada gangguan
