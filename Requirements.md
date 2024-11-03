@@ -61,14 +61,20 @@ Technical Stack
 
 3.3 Database (MongoDB)
 - Collections:
-  - Users: Menyimpan data user (admin dan manager).
-    - Fields: `username`, `password` (hashed), `role` (admin atau manager), `satuan` (jika role admin).
+  - Admin: Menyimpan data admin.
+    - Fields: `username`, `password` (hashed), `satuan` (object id).
+  - Master/Manager: Menyimpan data master.
+    - Fields: `username`, `password` (hashed)
   - Employees: Menyimpan data pegawai.
-    - Fields: `nip`, `name`, `pangkat`(enum), `jabatan`(enum), `satuan`(enum).
+    - Fields: `nip`, `name`, `pangkat`(enum), `jabatan`(enum), `satuan`(object id).
+  - Satuan: Menyimpan satuan pegawai.
+    - Fields: `id`, `nama satuan`
   - Attendance: Menyimpan data kehadiran pegawai.
-    - Fields: `ref:employee`, `status` (Hadir, Sakit, Cuti, etc), `date`, `updateAt`.
+    - Fields: `ref:employee`, `status` (Hadir, Sakit, Cuti, Alpa), `date`.
+  - Cuti Pegawai: Menyimpan data cuti pegawai.
+    - Fields: `ref:employee`, `date`, `status`
   
-3.4 Database enum
+3.4 list Data satuan, pangkat, jabatan
 - satuan : "urkeu", "taud", "urtu rorenmin", "urtu robinopsnal", "bagbinlat", "bagkerma", "baganev", "bagren", "bagsumda", "bagbinfung", "korpolairud", "korbinmas", "korsabhara"
 - pangkat : 
 - jabatan : 
@@ -78,7 +84,8 @@ Technical Stack
 API ENDPOINTS
 4. API Endpoints
 4.1 Auth (Autentikasi dan Otorisasi)
-- `POST /api/auth/login`: Login user (admin/manager).
+- `POST /api/auth/admin/login`: Login user admin.
+- `POST /api/auth/master/login`: Login user master.
 
 4.2 Employee Management (Admin Role)
 - `GET /api/employees`: Mendapatkan daftar pegawai.
@@ -114,7 +121,7 @@ UI
   - Menyediakan informasi singkat tentang web
 
 5.2 Login Page:
-  - Form login untuk admin/manager.
+  - Form login untuk admin dan manager.
 
 5.3 Dashboard Admin:
   - Tampilan untuk mengelola pegawai dan absensi.
